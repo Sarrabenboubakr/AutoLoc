@@ -9,6 +9,7 @@ import tn.esprit.autoloc.autolocapi.service.IVehiculeService;
 import tn.esprit.autoloc.autolocapi.web.dto.VehiculeDTO;
 import tn.esprit.autoloc.autolocapi.web.dto.VehiculeMapper;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -68,5 +69,10 @@ public class VehiculeController {
     public VehiculeDTO affecterEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) { // <-- DTO
         Vehicule vehicule = vehiculeService.affecterEquipement(idVehicule, idEquipement);
         return vehiculeMapper.toDTO(vehicule);
+    }
+    @GetMapping("/tarif-superieur")
+    public List<VehiculeDTO> findByTarifSuperieur(@RequestParam BigDecimal prix) { // <-- @RequestParam obligatoire
+        List<Vehicule> vehicules = vehiculeService.findByPrixParJourGreaterThanEqualOrderByPrixParJourDesc(prix);
+        return vehiculeMapper.toDTOList(vehicules);
     }
 }

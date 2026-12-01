@@ -13,5 +13,7 @@ public interface IAgenceService extends IGenericService<Agence, Long> {
 
     String simuler(Long idAgence, int nombreJours, VehiculeOffre offre);
     Agence ajouterEmployes(Long idAgence, List<Employe> employes);
+    Agence findByNom(String nom);
+    List<Agence> findByAdresseContaining(String adresse);
 
 }

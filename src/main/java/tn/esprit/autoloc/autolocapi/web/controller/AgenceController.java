@@ -86,4 +86,13 @@ public class AgenceController {
         Agence agence = agenceService.ajouterEmployes(id, employes);
         return agenceMapper.toDTO(agence);
     }
+    @PostMapping("/findByNom")
+    public AgenceDTO findByNom (@RequestParam  String nom ) {
+        return agenceMapper.toDTO(agenceService.findByNom(nom));
+    }
+    @PostMapping("/recherche-adresse")
+    public List<AgenceDTO> findByAdresse(@RequestParam String adresse) {
+        List<Agence> agences = agenceService.findByAdresseContaining(adresse);
+        return agenceMapper.toDTOList(agences);
+    }
 }

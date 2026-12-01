@@ -81,4 +81,14 @@ public class BasicAgenceServiceImpl implements IAgenceService {
     public Agence ajouterEmployes(Long idAgence, List<Employe> employes) {
         throw new UnsupportedOperationException("La méthode ajouterEmployes n'est pas implémentée dans la version basique");
     }
+
+    @Override
+    public Agence findByNom(String nom) {
+        return null;
+    }
+
+    @Override
+    public List<Agence> findByAdresseContaining(String adresse) {
+        return List.of();
+    }
 }
